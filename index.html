@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Igreja Batista Nova Jerusalém - Betim</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- Configurações Gerais --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        html {
+            scroll-behavior: auto;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            padding: 0 2rem;
+            overflow: hidden;
+        }
+
+        /* --- Cabeçalho e Navegação --- */
+        header {
+            background: #fff;
+            color: #333;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #005a9c;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: bold;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #005a9c;
+        }
+
+        /* --- Menu Hamburger (para celular) --- */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .hamburger div {
+            width: 25px;
+            height: 3px;
+            background-color: #333;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+
+        /* --- Estilos de Ocultação/Exibição --- */
+        .content-section {
+            display: none;
+            padding-top: 70px;
+            min-height: calc(100vh - 70px);
+        }
+
+        /* Estilos gerais de seção */
+        .section {
+            padding: 4rem 0;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #005a9c;
+        }
+
+        /* Seção 'Home' (Estilo específico) */
+        #home.content-section {
+            background: linear-gradient(rgba(0, 90, 156, 0.7), rgba(0, 90, 156, 0.7)), url('https://images.unsplash.com/photo-1518063435863-1f45c90d6c5e?q=80&w=2070') no-repeat center center/cover;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        #home h1 { font-size: 3rem; margin-bottom: 1rem; }
+        #home p { font-size: 1.3rem; }
+
+        /* --- Estilo: Versículo do Dia --- */
+        #versiculo-do-dia {
+            margin-top: 3rem;
+            padding: 1.5rem;
+            background-color: rgba(255, 255, 255, 0.2); /* Fundo branco transparente */
+            border-radius: 8px;
+            max-width: 600px;
+        }
+
+        #versiculo-do-dia .versiculo-texto {
+            font-size: 1.3rem;
+            font-style: italic;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        #versiculo-do-dia .versiculo-referencia {
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: right;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+
+        /* Estilo para a seção 'Programação' */
+        #programacao { background: #f9f9f9; }
+        
+        /* Estilos da Programação */
+        #programacao ul { list-style: none; max-width: 600px; margin: auto; font-size: 1.1rem; }
+        #programacao li { background: #fff; margin-bottom: 10px; padding: 1rem; border-left: 5px solid #005a9c; }
+
+        /* --- NOVO ESTILO: Seção Galeria de Fotos (Álbuns) --- */
+        #fotos { 
+            background-color: #ffffff; 
+        }
+
+        .album-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 3rem;
+        }
+
+        .album-card {
+            background: #f9f9f9;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+
+        .album-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .album-thumbnail {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .album-card h3 {
+            color: #005a9c;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .btn-ver-fotos {
+            display: inline-block;
+            background-color: #005a9c;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-ver-fotos:hover {
+            background-color: #003e6b;
+        }
+        
+        /* --- Estilo da Página de Detalhe do Evento --- */
+        #ultimos-eventos-detalhe, 
+        #cultos-domingo-detalhe,
+        #cultos-quarta-detalhe { 
+            background-color: #f9f9f9;
+        }
+
+        .back-button {
+            display: inline-block;
+            text-decoration: none;
+            color: #005a9c;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            transition: color 0.3s;
+        }
+
+        .back-button:hover {
+            color: #003e6b;
+        }
+
+        .photos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .photo-item {
+            background: #fff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .event-photo {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .photo-caption {
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #333;
+            text-align: center;
+        }
+        
+        /* --- Seção Dízimos e Ofertas --- */
+        #ofertas { background-color: #fff; }
+        
+        .pix-card {
+            max-width: 500px; margin: 2rem auto 0 auto; background: #f4f4f4;
+            padding: 2.5rem; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+            text-align: center;
+        }
+        .pix-card h3 { font-size: 1.8rem; color: #005a9c; margin-bottom: 1rem; }
+        .pix-key-wrapper {
+            display: flex; justify-content: center; margin-top: 1rem;
+            border: 2px solid #005a9c; border-radius: 8px; overflow: hidden;
+        }
+        .pix-key-wrapper input {
+            font-size: 1.1rem; font-weight: bold; padding: 12px; border: none;
+            flex-grow: 1; text-align: center; background: #fff; color: #333;
+        }
+        .pix-key-wrapper button {
+            padding: 12px 20px; font-size: 1rem; font-weight: bold;
+            background: #005a9c; color: #fff; border: none; cursor: pointer;
+            transition: background 0.3s;
+        }
+        .pix-key-wrapper button:hover { background: #003e6b; }
+
+        /* Seção 'Contato' */
+        #contato { background: #f9f9f9; }
+        .contato-info { text-align: center; font-size: 1.2rem; }
+        .contato-info p { margin-bottom: 1rem; }
+        
+        /* Ocultado o botão redundante da seção Contato */
+        /* .whatsapp-button { ... } */
+        
+        /* --- NOVO ESTILO: Mapa e Botão de Navegação --- */
+        .map-container {
+            margin-top: 2rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px; /* Adicionado altura para o mapa */
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            display: block; 
+            border: 0;
+        }
+
+        .map-button {
+            display: block;
+            text-align: center;
+            background-color: #005a9c;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background-color 0.3s ease;
+            margin: 2rem auto 0 auto; /* Centraliza e adiciona margem */
+            max-width: 350px;
+        }
+
+        .map-button:hover {
+            background-color: #003e6b;
+        }
+        
+        /* --- NOVO ESTILO: Botão Flutuante de WhatsApp Fixo --- */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px; /* Distância da parte inferior */
+            right: 20px; /* Distância da parte direita */
+            background-color: #25D366;
+            color: #fff;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            display: flex; 
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+
+        .whatsapp-float:hover {
+            background-color: #128C7E;
+        }
+        
+        .whatsapp-float .fab {
+            font-size: 32px;
+            line-height: 1;
+        }
+
+
+        /* --- Rodapé --- */
+        footer { background: #333; color: #fff; text-align: center; padding: 2rem 0; }
+
+        /* --- Responsivo (para Celular) --- */
+        @media (max-width: 768px) {
+            header .container { flex-direction: column; align-items: flex-start; }
+            .logo { padding-left: 2rem; }
+            .nav-links {
+                position: fixed; right: 0; top: 70px; background: #fff; flex-direction: column;
+                width: 60%; height: 90vh; align-items: center; justify-content: flex-start;
+                padding-top: 2rem; transform: translateX(100%); transition: transform 0.5s ease-in;
+                box-shadow: -5px 0 10px rgba(0,0,0,0.1);
+            }
+            .nav-links li { margin: 1.5rem 0; }
+            .hamburger { display: block; position: absolute; top: 20px; right: 25px; }
+            .nav-active { transform: translateX(0%); }
+            .toggle .line1 { transform: rotate(-45deg) translate(-5px, 6px); }
+            .toggle .line2 { opacity: 0; }
+            .toggle .line3 { transform: rotate(45deg) translate(-5px, -6px); }
+            #home h1 { font-size: 2.5rem; }
+            .section h2 { font-size: 2rem; }
+            
+            .album-grid, .photos-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-button {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#home" class="logo">I.B. Nova Jerusalém</a>
+            
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#sobre">Sobre Nós</a></li>
+                <li><a href="#programacao">Programação</a></li>
+                <li><a href="#fotos">Fotos</a></li> 
+                <li><a href="#ofertas">Dízimos e Ofertas</a></li>
+                <li><a href="#contato">Contato</a></li>
+            </ul>
+
+            <div class="hamburger">
+                <div class="line1"></div>
+                <div class="line2"></div>
+                <div class="line3"></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        
+        <section id="home" class="section content-section">
+            <h1>Seja Bem-Vindo!</h1>
+            <p>Igreja Batista Nova Jerusalém - Um lugar de fé e comunidade.</p>
+
+            <div id="versiculo-do-dia">
+                <p class="versiculo-texto">Carregando a Palavra...</p>
+                <p class="versiculo-referencia"></p>
+            </div>
+        </section>
+
+        <section id="sobre" class="section content-section">
+            <br><br><br><br>
+            <div class="container">
+                <h2>Sobre Nós</h2>
+                <p>Somos a **Igreja Batista Nova Jerusalém**, localizada no bairro **Duque de Caxias, em Betim**. Nossa missão é compartilhar o amor de Cristo e servir à nossa comunidade com alegria.</p>
+                <p style="margin-top: 1rem;">(Este é o lugar ideal para adicionar a história da igreja, a visão e a liderança.)</p>
+            </div>
+        </section>
+
+        <section id="programacao" class="section content-section">
+            <br><br><br><br>
+            <div class="container">
+                <h2>Nossa Programação</h2>
+                <ul>
+                    <li><strong>Culto de Celebração (Domingo):</strong> 19:00h</li>
+                    <li><strong>Escola Bíblica Dominical (Domingo):</strong> 09:00h</li>
+                    <li><strong>Culto de Oração (Quarta-feira):</strong> 20:00h</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="fotos" class="section content-section">
+            <br><br><br><br>
+            <div class="container">
+                <h2>Galeria de Fotos</h2>
+                
+                <div class="album-grid">
+                    
+                    <div class="album-card">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf4275815f6?auto=format&fit=crop&w=300&h=200&q=80" alt="Foto Últimos Eventos" class="album-thumbnail">
+                        <h3>Últimos Eventos</h3>
+                        <p>Veja as fotos dos nossos encontros e celebrações recentes.</p>
+                        <a href="#ultimos-eventos-detalhe" class="btn-ver-fotos">Ver Fotos →</a>
+                    </div>
+
+                    <div class="album-card">
+                        <img src="https://images.unsplash.com/photo-1517486801908-a5b672727140?auto=format&fit=crop&w=300&h=200&q=80" alt="Foto Cultos" class="album-thumbnail">
+                        <h3>Cultos de Domingo</h3>
+                        <p>Registros dos nossos cultos semanais de adoração e Palavra.</p>
+                        <a href="#cultos-domingo-detalhe" class="btn-ver-fotos">Ver Fotos →</a> 
+                    </div>
+
+                    <div class="album-card">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf4275815f6?auto=format&fit=crop&w=300&h=200&q=80" alt="Foto Cultos de Quarta" class="album-thumbnail">
+                        <h3>Cultos de Quarta</h3>
+                        <p>Ensino e Doutrinas. Estudo aprofundado da Palavra de Deus.</p>
+                        <a href="#cultos-quarta-detalhe" class="btn-ver-fotos">Ver Fotos →</a> 
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        <section id="ultimos-eventos-detalhe" class="section content-section">
+            <br><br><br><br>
+            <div class="container">
+                
+                <a href="#fotos" class="back-button">← Voltar para Galeria de Fotos</a>
+
+                <h2 style="margin-top: 1rem;">Últimos Eventos - Nossa Fé em Ação</h2>
+                
+                <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem auto; font-size: 1.1rem; color: #555;">
+                    Confira os momentos especiais de comunhão, adoração e serviço que vivemos recentemente na I.B. Nova Jerusalém.
+                </p>
+
+                <div class="photos-grid">
+                    
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf4275815f6?auto=format&fit=crop&w=400&h=300&q=80" alt="Foto Evento 1" class="event-photo">
+                        <p class="photo-caption">Festa da Colheita</p>
+                    </div>
+
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1555861496-0666c87df345?auto=format&fit=crop&w=400&h=300&q=80" alt="Foto Evento 2" class="event-photo">
+                        <p class="photo-caption">Batismo no Rio</p>
+                    </div>
+
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1512404391607-b73371f54c5e?auto=format&fit=crop&w=400&h=300&q=80" alt="Foto Evento 3" class="event-photo">
+                        <p class="photo-caption">Reunião de Jovens</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        <section id="cultos-domingo-detalhe" class="section content-section">
+            <br><br><br><br>
+            <div class="container">
+                
+                <a href="#fotos" class="back-button">← Voltar para Galeria de Fotos</a>
+
+                <h2 style="margin-top: 1rem;">Cultos de Domingo - Presença e Adoração</h2>
+                
+                <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem auto; font-size: 1.1rem; color: #555;">
+                    Momentos de louvor, Palavra e comunhão dos nossos encontros semanais de celebração.
+                </p>
+
+                <div class="photos-grid">
+                    
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1517486801908-a5b672727140?auto=format&fit=crop&w=400&h=300&q=80" alt="Foto Culto 1" class="event-photo">
+                        <p class="photo-caption">Louvor e Adoração</p>
+                    </div>
+
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1533174072545-2b49c00b656b?auto=format&fit=crop&w=400&h=300&q=80" alt="Foto Culto 2" class="event-photo">
+                        <p class="photo-caption">Momento da Palavra</p>
+                    </div>
+
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1607590812705-18182b86f322?auto=format&fit=crop&w=400&h=300&q=80" alt="Foto Culto 3" class="event-photo">
+                        <p class="photo-caption">Comunhão no Fim</p>
+                    </div>
+                    
+                </div>
+
+            </div>
+        </section>
+        <section id="cultos-quarta-detalhe" class="section content-section">
+            <br><br><br><br>
+            <div class="container">
+                
+                <a href="#fotos" class="back-button">← Voltar para Galeria de Fotos</a>
+
+                <h2 style="margin-top: 1rem;">Cultos de Quarta - Ensino e Doutrinas</h2>
+                
+                <p style="text-align: center; max-width: 800px; margin: 0 auto 3rem auto; font-size: 1.1rem; color: #555;">
+                    Fotos dos nossos momentos de estudo bíblico e aprofundamento na Palavra.
+                </p>
+
+                <div class="photos-grid">
+                    
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1557976865-68097f4c78b5?auto=format&fit=crop&w=400&h=300&q=80" alt="Foto Estudo Bíblico" class="event-photo">
+                        <p class="photo-caption">Estudo da Lição</p>
+                    </div>
+
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1555861496-0666c87df345?auto=format&fit=crop&w=400&h=300&q=80" alt="Foto Discussão em Grupo" class="event-photo">
+                        <p class="photo-caption">Discussão em Grupo</p>
+                    </div>
+
+                    <div class="photo-item">
+                        <img src="https://images.unsplash.com/photo-1543269865-cbf4275815f6?auto=format&fit=crop&w=400&h=300&q=80" alt="Foto Oração e Doutrina" class="event-photo">
+                        <p class="photo-caption">Momento de Oração</p>
+                    </div>
+                    
+                </div>
+
+            </div>
+        </section>
+        <section id="ofertas" class="section content-section">
+
+            <br><br><br><br>
+            <div class="container">
+                <h2>Dízimos e Ofertas</h2>
+                
+                <p style="text-align:center; max-width: 600px; margin: 0 auto 2rem auto; font-style: italic;">
+                    "Cada um contribua segundo propôs no seu coração..." - 2 Coríntios 9:7
+                </p>
+
+                <div class="pix-card">
+                    <h3>Contribua via PIX</h3>
+                    <p>
+                        <strong>Beneficiário:</strong> Igreja Batista Nova Jerusalém
+                        <br>
+                        <small>(Por favor, confirme o nome antes de transferir)</small>
+                    </p>
+                    
+                    <p style="margin-top: 1.5rem;"><strong>Chave PIX (Telefone):</strong></p>
+                    
+                    <div class="pix-key-wrapper">
+                        <input type="text" value="31989416752" id="pixKey" readonly>
+                        <button id="copyButton">Copiar</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contato" class="section content-section">
+
+        <br><br><br><br>
+            <div class="container">
+                <h2>Localização e Contato</h2>
+                <div class="contato-info">
+                    <p>
+                        <strong>Endereço:</strong> Rua Campainhas, Jardim das Alterosas - 2ª Seção, Betim - MG
+                    </p>
+                    <p>
+                        <strong>CEP:</strong> 32673-112
+                    </p>
+                    <p>
+                        <strong>WhatsApp:</strong> (31) 98941-6752
+                    </p>
+                    
+                    <div class="map-container">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15004.991823157577!2d-44.17953282498236!3d-19.957648348630025!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa69d51f28b2a3d%3A0x8f7f9b8c5a2c1f9d!2sIgreja%20Batista%20Nova%20Jerusal%C3%A9m!5e0!3m2!1spt-BR!2sbr!4v1731777263590!5m2!1spt-BR!2sbr" 
+                            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+
+                    <a href="https://maps.app.goo.gl/YourGoogleMapsLink" 
+                       target="_blank" class="map-button">
+                        Abrir no Google Maps para Navegar
+                    </a>
+                    
+                </div>
+            </div>
+        </section>
+        </main>
+        
+    <a href="https://wa.me/5531989416752" class="whatsapp-float" target="_blank" title="Fale conosco pelo WhatsApp">
+        <i class="fab fa-whatsapp"></i> 
+    </a>
+
+    <footer>
+        <div class="container">
+            <p>© 2025 | Igreja Batista Nova Jerusalém. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        
+        // --- 1. Função para exibir Versículo Aleatório Diário ---
+        const exibirVersiculoDoDia = () => {
+            // Lista de Versículos (Adicione mais para aumentar a variedade)
+            const versiculos = [
+                { texto: "Em tudo dai graças, porque esta é a vontade de Deus em Cristo Jesus para convosco.", referencia: "1 Tessalonicenses 5:18" },
+                { texto: "Posso todas as coisas em Cristo que me fortalece.", referencia: "Filipenses 4:13" },
+                { texto: "Porque onde estiver o vosso tesouro, aí estará também o vosso coração.", referencia: "Mateus 6:21" },
+                { texto: "O Senhor é o meu pastor; nada me faltará.", referencia: "Salmos 23:1" },
+                { texto: "Confia no Senhor de todo o teu coração e não te estribes no teu próprio entendimento.", referencia: "Provérbios 3:5" },
+                { texto: "Deus é o nosso refúgio e fortaleza, socorro bem presente na angústia.", referencia: "Salmos 46:1" },
+                { texto: "Não se aparte da tua boca o livro desta Lei; antes, medita nele dia e noite.", referencia: "Josué 1:8" },
+                { texto: "Porque Deus amou o mundo de tal maneira que deu o seu Filho unigênito, para que todo aquele que nele crê não pereça, mas tenha a vida eterna.", referencia: "João 3:16" },
+                { texto: "Alegrai-vos sempre no Senhor; outra vez digo, alegrai-vos.", referencia: "Filipenses 4:4" },
+                { texto: "Lança o teu fardo sobre o Senhor, e ele te susterá.", referencia: "Salmos 55:22" }
+            ];
+
+            const totalVersiculos = versiculos.length;
+            const dataAtual = new Date();
+
+            // Calcula o dia do ano (garantindo que o versículo mude a cada dia)
+            const inicioDoAno = new Date(dataAtual.getFullYear(), 0, 0);
+            const diferencaEmMilissegundos = dataAtual - inicioDoAno;
+            const umDiaEmMilissegundos = 1000 * 60 * 60 * 24;
+            const diaDoAno = Math.floor(diferencaEmMilissegundos / umDiaEmMilissegundos);
+
+            // Usa o operador módulo (%) para ciclar entre os versículos
+            const indiceVersiculo = diaDoAno % totalVersiculos;
+            const versiculoDoDia = versiculos[indiceVersiculo];
+            
+            // Insere no HTML
+            const elementoTexto = document.querySelector('#versiculo-do-dia .versiculo-texto');
+            const elementoReferencia = document.querySelector('#versiculo-do-dia .versiculo-referencia');
+
+            if (elementoTexto && elementoReferencia) {
+                elementoTexto.textContent = `"${versiculoDoDia.texto}"`;
+                elementoReferencia.textContent = versiculoDoDia.referencia;
+            }
+        }
+        
+        // --- 2. Função para alternar as seções (Comportamento de SPA) ---
+        const setupSectionToggle = () => {
+            // Seleciona todos os links que devem controlar a exibição das seções
+            const navLinks = document.querySelectorAll('.nav-links a, .logo, .btn-ver-fotos, .back-button'); 
+            const sections = document.querySelectorAll('.content-section');
+
+            const showSection = (targetId) => {
+                // Oculta todas as seções
+                sections.forEach(section => {
+                    section.style.display = 'none';
+                });
+
+                // Exibe a seção alvo
+                const targetSection = document.querySelector(targetId);
+                if (targetSection) {
+                    // Home precisa de 'flex' por causa do layout centralizado
+                    if (targetId === '#home') {
+                        targetSection.style.display = 'flex'; 
+                    } else {
+                        targetSection.style.display = 'block'; 
+                    }
+                    // Rola a página para baixo do cabeçalho fixo
+                    window.scrollTo(0, document.querySelector('header').offsetHeight);
+                }
+            };
+            
+            // Inicialmente, mostra a seção Home com base no hash da URL, ou Home por padrão
+            const initialHash = window.location.hash || '#home';
+            showSection(initialHash); 
+
+            // Adiciona listener de clique a todos os links de navegação
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    const targetId = link.getAttribute('href') || '#home';
+                    
+                    // Atualiza o hash da URL (permite usar o botão Voltar do navegador)
+                    window.location.hash = targetId; 
+                    
+                    showSection(targetId);
+                    
+                    // Fecha o menu mobile se estiver aberto
+                    const nav = document.querySelector('.nav-links');
+                    const hamburger = document.querySelector('.hamburger');
+                    if (nav.classList.contains('nav-active')) {
+                        nav.classList.remove('nav-active');
+                        hamburger.classList.remove('toggle');
+                    }
+                });
+            });
+            
+            // Suporte para navegação via botão Voltar/Avançar do navegador
+            window.addEventListener('hashchange', () => {
+                const targetId = window.location.hash || '#home';
+                showSection(targetId);
+            });
+        };
+
+
+        // --- 3. Função para o menu hamburger (mantida) ---
+        const navSlide = () => {
+            const hamburger = document.querySelector('.hamburger');
+            const nav = document.querySelector('.nav-links');
+
+            hamburger.addEventListener('click', () => {
+                nav.classList.toggle('nav-active');
+                hamburger.classList.toggle('toggle');
+            });
+        }
+        
+        // --- 4. Função para copiar o PIX (mantida) ---
+        const copyPix = () => {
+            const pixKeyInput = document.querySelector('#pixKey');
+            const copyButton = document.querySelector('#copyButton');
+
+            if (pixKeyInput && copyButton) {
+                copyButton.addEventListener('click', () => {
+                    pixKeyInput.select();
+                    pixKeyInput.setSelectionRange(0, 99999);
+                    
+                    try {
+                        document.execCommand('copy');
+                        copyButton.innerText = 'Copiado!';
+                        setTimeout(() => { copyButton.innerText = 'Copiar'; }, 3000);
+                    } catch (err) {
+                        alert('Não foi possível copiar a chave. Tente manualmente.');
+                    }
+                });
+            }
+        }
+        
+        // Chama todas as funções ao carregar a página
+        document.addEventListener('DOMContentLoaded', () => {
+            exibirVersiculoDoDia();
+            navSlide();
+            copyPix();
+            setupSectionToggle();
+        });
+    </script>
+</body>
+</html>
